@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Room Sonar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 4h24v24H4z' fill='none' stroke='%23257de0' stroke-width='4'/><circle cx='13' cy='18' r='4' fill='%23257de0'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Room Sonar</h1>
+      <label class="switch"><input type="checkbox" id="simulate"> Use a simulated room</label>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-map" aria-controls="panel-map" aria-selected="true">Map the room</button>
+      <button role="tab" id="tab-watch" aria-controls="panel-watch" aria-selected="false" tabindex="-1">Watch for movement</button>
+    </div>
+
+    <p id="problem" class="problem" role="alert" hidden></p>
+
+    <section id="panel-map" role="tabpanel" aria-labelledby="tab-map">
+      <div class="status">
+        <h2 id="map-title" aria-live="polite">Not scanned yet</h2>
+        <p id="map-note"></p>
+      </div>
+      <div class="actions">
+        <button class="primary" id="map-start">Start scan</button>
+        <button id="map-stop" hidden>Cancel</button>
+      </div>
+      <figure>
+        <span class="badge" id="map-badge" hidden>Simulated</span>
+        <svg id="plan" role="img" aria-label="Floor plan"></svg>
+      </figure>
+      <div id="map-result" hidden>
+        <ul class="legend">
+          <li><i class="k-wall"></i>Wall</li>
+          <li><i class="k-guess"></i>Wall, best guess</li>
+          <li><i class="k-thing"></i>Something solid</li>
+          <li><i class="k-echo"></i>Echo strength</li>
+          <li id="k-truth"><i class="k-truth"></i>Actual simulated room</li>
+        </ul>
+        <table>
+          <thead><tr><th>Found</th><th>Direction</th><th>Distance</th><th>Confidence</th></tr></thead>
+          <tbody id="map-rows"></tbody>
+        </table>
+        <p class="hint">Directions are relative to where you faced at the start, which is 12 o'clock.</p>
+      </div>
+    </section>
+
+    <section id="panel-watch" role="tabpanel" aria-labelledby="tab-watch" hidden>
+      <div class="status">
+        <h2 id="watch-title" aria-live="polite">Not watching</h2>
+        <p id="watch-note"></p>
+      </div>
+      <div class="actions">
+        <button class="primary" id="watch-start">Start watching</button>
+        <label>Sound
+          <select id="band">
+            <option value="quiet">Near-silent (17–21 kHz)</option>
+            <option value="strong">Audible (2–14 kHz)</option>
+          </select>
+        </label>
+      </div>
+      <figure class="history">
+        <span class="badge" id="watch-badge" hidden>Simulated</span>
+        <div class="y-axis"><span>6 m</span><span>4 m</span><span>2 m</span><span>0 m</span></div>
+        <canvas id="history" role="img" aria-label="Movement over the last 30 seconds, by distance"></canvas>
+        <div class="x-axis"><span>30 s ago</span><span>now</span></div>
+      </figure>
+      <ul class="legend"><li><i class="k-ramp"></i>Stronger colour means more movement at that distance</li></ul>
+      <div id="log" hidden>
+        <h3>Movement log</h3>
+        <table>
+          <thead><tr><th>Started</th><th>Lasted</th><th>Nearest</th></tr></thead>
+          <tbody id="log-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="tip" hidden></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

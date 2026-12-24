@@ -1,0 +1,12 @@
+# Private https key and certificate made by ./start.sh wifi. Never publish these.
+data/
+
+__pycache__/
+node_modules/
+
+# Editors and tools
+.claude/
+.idea/
+.vscode/
+*.swp
+*~
